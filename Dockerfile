@@ -1,8 +1,13 @@
 # EnterprisePlatform API — independent image (.NET 10, multi-stage).
-# Build from repo root:
-#   docker build -f src/Api/EnterprisePlatform.Api/Dockerfile -t enterpriseplatform-api .
 #
-# Runtime (required — never bake into the image):
+# Self-consistent: Dockerfile lives at the monorepo root so the default
+# build context (same directory as this file) contains EnterprisePlatform.slnx
+# and src/. Platforms that set context = Dockerfile directory will work.
+#
+#   docker build -t enterpriseplatform-api .
+#   docker run --rm -p 8080:8080 -e ENTERPRISEPLATFORM_CONNECTION_STRING enterpriseplatform-api
+#
+# Runtime only (never bake into the image):
 #   ENTERPRISEPLATFORM_CONNECTION_STRING  # Npgsql format, Pooling=true
 
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build

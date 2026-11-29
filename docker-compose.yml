@@ -7,7 +7,7 @@ services:
   api:
     build:
       context: .
-      dockerfile: src/Api/EnterprisePlatform.Api/Dockerfile
+      dockerfile: Dockerfile
     ports:
       - "8080:8080"
     env_file:

@@ -6,14 +6,16 @@ Plataforma corporativa de comunicação — monorepo (.NET 10 + React/TypeScript
 
 ```text
 EnterprisePlatform.slnx
+Dockerfile               # API image (contexto = raiz)
+docker-compose.yml       # opcional (api + frontend)
 src/
-  Domain/            # Entidades (sem ORM)
-  Application/       # Portas, regras e modelos
-  Infrastructure/    # Adaptadores + ProjectReference ao ORM
-  SourceGenerator/   # DI gerada (placeholder)
-  Api/               # Host ASP.NET Core (+ Dockerfile da API)
-  orm/               # NPGSQL.Repository.ADO (projeto separado; pacote futuro)
-frontend/            # Shell React + TypeScript (Vite + Dockerfile)
+  Domain/                # Entidades (sem ORM)
+  Application/           # Portas, regras e modelos
+  Infrastructure/        # Adaptadores + ProjectReference ao ORM
+  SourceGenerator/       # DI gerada (placeholder)
+  Api/                   # Host ASP.NET Core
+  orm/                   # NPGSQL.Repository.ADO (projeto separado; pacote futuro)
+frontend/                # Shell React + TypeScript (Vite + Dockerfile)
 ```
 
 Regra de fronteira: **somente Infrastructure** referencia o ORM. Application depende de interfaces próprias.
@@ -56,18 +58,20 @@ O frontend é uma app Vite separada; a API ainda não serve o SPA. Imagens Docke
 
 Dois Dockerfiles, duas imagens:
 
-| Imagem | Dockerfile | Contexto |
+| Imagem | Dockerfile | Contexto (self-consistent) |
 |---|---|---|
-| API (.NET 10) | `src/Api/EnterprisePlatform.Api/Dockerfile` | raiz do repo |
+| API (.NET 10) | `Dockerfile` (raiz) | raiz do monorepo |
 | Frontend (React/TS) | `frontend/Dockerfile` | `frontend/` |
+
+A API fica na **raiz** para que plataformas que usam “context = pasta do Dockerfile” (Railway/Render etc.) enviem `src/` + `EnterprisePlatform.slnx` — não a pasta Api sozinha.
 
 Segredos **não** entram na imagem — só em runtime.
 
 **Obrigatório na API (Production):** `ENTERPRISEPLATFORM_CONNECTION_STRING` (Npgsql, `Pooling=true`).
 
 ```bash
-# API (porta 8080 no container) — contexto = raiz do monorepo
-docker build -f src/Api/EnterprisePlatform.Api/Dockerfile -t enterpriseplatform-api .
+# API (porta 8080 no container) — contexto = raiz (= pasta do Dockerfile)
+docker build -t enterpriseplatform-api .
 docker run --rm -p 8080:8080 \
   -e ENTERPRISEPLATFORM_CONNECTION_STRING \
   enterpriseplatform-api
