@@ -9,6 +9,21 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 builder.Services.AddApplication();
 
+// Origins: env ENTERPRISEPLATFORM_CORS_ORIGINS (comma-separated) or Cors:AllowedOrigins.
+var allowedOrigins = Environment.GetEnvironmentVariable("ENTERPRISEPLATFORM_CORS_ORIGINS")
+        ?.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+    ?? builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>()
+    ?? [];
+
+builder.Services.AddCors(options =>
+{
+    options.AddDefaultPolicy(policy =>
+        policy.WithOrigins(allowedOrigins!)
+              .AllowAnyHeader()
+              .AllowAnyMethod()
+              .AllowCredentials());
+});
+
 // Connection string: somente variável de ambiente ENTERPRISEPLATFORM_CONNECTION_STRING
 // (formato Npgsql, Pooling=true). Nunca appsettings / segredos no repositório.
 var connectionString = Environment.GetEnvironmentVariable(EnvConnectionStringProvider.EnvironmentVariableName);
@@ -32,6 +47,7 @@ var app = builder.Build();
 app.MapOpenApi();
 
 app.UseHttpsRedirection();
+app.UseCors();
 app.UseAuthorization();
 app.MapControllers();
 
