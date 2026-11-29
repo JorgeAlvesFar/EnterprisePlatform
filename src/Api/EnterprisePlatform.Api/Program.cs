@@ -1,7 +1,13 @@
 using EnterprisePlatform.Api.DependencyInjection;
 using EnterprisePlatform.Api.Middleware;
+using EnterprisePlatform.Api.Security;
+using EnterprisePlatform.Application.Abstractions.Services;
+using EnterprisePlatform.Domain.Entities;
+using EnterprisePlatform.Infrastructure.Bootstrap;
 using EnterprisePlatform.Infrastructure.Configuration;
 using EnterprisePlatform.Infrastructure.DependencyInjection;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Identity;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,7 +22,7 @@ if (!string.IsNullOrWhiteSpace(connectionString))
 }
 else if (builder.Environment.IsDevelopment())
 {
-    // Local shell/Swagger: ORM registrado com provider stub (queries ainda são placeholders).
+    // Local: ORM com stub + usuários em memória para validar login sem Neon.
     builder.Services.AddEnterprisePlatformRepositoryAdoDevelopmentStub();
 }
 else
@@ -24,6 +30,21 @@ else
     throw new InvalidOperationException(
         $"Defina '{EnvConnectionStringProvider.EnvironmentVariableName}' (Npgsql, Pooling=true).");
 }
+
+builder.Services.AddSingleton<IPasswordHasher<User>, PasswordHasher<User>>();
+builder.Services.AddSingleton<JwtAuthTokenIssuer>();
+builder.Services.AddSingleton<IAuthTokenIssuer>(sp => sp.GetRequiredService<JwtAuthTokenIssuer>());
+builder.Services.AddHostedService<FoundationBootstrapHostedService>();
+
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer();
+builder.Services.AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme)
+    .Configure<JwtAuthTokenIssuer>((options, issuer) =>
+    {
+        options.TokenValidationParameters = issuer.CreateValidationParameters();
+        options.MapInboundClaims = false;
+    });
+builder.Services.AddAuthorization();
 
 builder.Services.AddGeneratedSolutionDependencies();
 
@@ -51,5 +72,7 @@ app.UseSwagger();
 app.UseSwaggerUI();
 app.UseMiddleware<GlobalExceptionMiddleware>();
 app.UseCors();
+app.UseAuthentication();
+app.UseAuthorization();
 app.MapControllers();
 app.Run();

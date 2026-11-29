@@ -1,8 +1,18 @@
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { AuthProvider } from './auth/AuthContext'
+import HomePage from './pages/HomePage'
+import LoginPage from './pages/LoginPage'
+
 export default function App() {
   return (
-    <main style={{ fontFamily: 'system-ui', padding: '2rem', background: '#0e1214', color: '#e8eeef', minHeight: '100vh' }}>
-      <h1>Enterprise Platform</h1>
-      <p>Shell frontend — API em /swagger</p>
-    </main>
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/" element={<HomePage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
   )
 }

@@ -7,6 +7,7 @@
     <AssemblyName>EnterprisePlatform.Api</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.5" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="10.1.7" />
     <PackageReference Include="Microsoft.OpenApi" Version="2.7.5" />
   </ItemGroup>
@@ -14,8 +15,6 @@
     <ProjectReference Include="..\..\Application\EnterprisePlatform.Application\EnterprisePlatform.Application.csproj" />
     <ProjectReference Include="..\..\Infrastructure\EnterprisePlatform.Infrastructure\EnterprisePlatform.Infrastructure.csproj" />
     <ProjectReference Include="..\..\orm\NPGSQL.Repository.ADO\Repository.ADO\Repository.ADO.csproj" />
-    <ProjectReference Include="..\..\SourceGenerator\EnterprisePlatform.DI.Generator\EnterprisePlatform.DI.Generator.csproj"
-                      OutputItemType="Analyzer"
-                      ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\..\SourceGenerator\EnterprisePlatform.DI.Generator\EnterprisePlatform.DI.Generator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
   </ItemGroup>
 </Project>

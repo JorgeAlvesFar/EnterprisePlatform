@@ -36,10 +36,20 @@ Somente env `ENTERPRISEPLATFORM_CONNECTION_STRING` (Npgsql, `Pooling=true`). Nun
 ```bash
 dotnet build EnterprisePlatform.slnx
 dotnet run --project src/Api/EnterprisePlatform.Api
-# Swagger: /swagger
+# Swagger: /swagger  |  API: http://localhost:5227
 
 cd frontend && npm install && npm run dev
+# http://localhost:5173  (proxy /api → API)
 ```
+
+### Login inicial (validação)
+
+Usuário seed (Development em memória, ou Postgres quando `ENTERPRISEPLATFORM_CONNECTION_STRING` estiver definida):
+
+- E-mail: `admin@enterprise.local`
+- Senha: `ChangeMe!123`
+
+Endpoints: `POST /api/auth/login`, `GET /api/auth/me` (Bearer).
 
 ### Docker
 
