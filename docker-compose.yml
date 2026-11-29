@@ -1,0 +1,25 @@
+# Optional local smoke run — two independent images (API + frontend).
+# Secrets stay out of this file. Put them in a local .env (see .env.example).
+# Required for the API at runtime:
+#   ENTERPRISEPLATFORM_CONNECTION_STRING  (Npgsql, Pooling=true)
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: src/Api/EnterprisePlatform.Api/Dockerfile
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+    # ENTERPRISEPLATFORM_CONNECTION_STRING comes from env_file (.env) only.
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:8080"
