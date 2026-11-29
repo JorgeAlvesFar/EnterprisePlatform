@@ -1,15 +1,14 @@
-using EnterprisePlatform.Application.Abstractions;
-using EnterprisePlatform.Application.Models;
+using EnterprisePlatform.Application.Abstractions.Organization;
+using EnterprisePlatform.Application.Models.Organization;
 using Repository.ADO.Interfaces;
 
-namespace EnterprisePlatform.Infrastructure.Persistence;
+namespace EnterprisePlatform.Infrastructure.Persistence.Organization;
 
 /// <summary>
-/// Adaptador Infrastructure → ORM. SQL explícito; Application só vê a porta.
+/// Adaptador Infrastructure → ORM. Placeholder até o schema de fundação.
 /// </summary>
 public sealed class OrganizationReadStore : IOrganizationReadStore
 {
-    // Mantido para composição futura com IRepositoryQuery; sem queries reais nesta fundação.
     private readonly IRepositoryQuery _query;
 
     public OrganizationReadStore(IRepositoryQuery query)
@@ -19,7 +18,6 @@ public sealed class OrganizationReadStore : IOrganizationReadStore
 
     public Task<OrganizationSummary?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
-        // Placeholder: sem schema ainda. Retorna null até a fase de fundação persistir dados.
         _ = (_query, id, cancellationToken);
         return Task.FromResult<OrganizationSummary?>(null);
     }

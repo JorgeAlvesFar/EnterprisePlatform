@@ -1,26 +1,26 @@
-using EnterprisePlatform.Application.Abstractions;
+using EnterprisePlatform.Application.Abstractions.Organization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EnterprisePlatform.Api.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/organizations")]
 public sealed class OrganizationsController : ControllerBase
 {
     private readonly IOrganizationReadStore _organizations;
 
-    public OrganizationsController(IOrganizationReadStore organizations)
+    public OrganizationsController(IOrganizationReadStore store)
     {
-        _organizations = organizations;
+        _organizations = store;
     }
 
     [HttpGet("{id:guid}")]
     public async Task<IActionResult> GetById(Guid id, CancellationToken cancellationToken)
     {
-        var organization = await _organizations.GetByIdAsync(id, cancellationToken);
-        if (organization is null)
+        var item = await _organizations.GetByIdAsync(id, cancellationToken);
+        if (item is null)
             return NotFound();
 
-        return Ok(organization);
+        return Ok(item);
     }
 }

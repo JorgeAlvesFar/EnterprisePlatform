@@ -19,6 +19,9 @@ frontend/                       # context + Dockerfile do frontend
 
 Regra de fronteira: **somente Infrastructure** referencia o ORM. Application depende de interfaces próprias.
 
+Domínios (placeholders iniciais): Identity · Organization · Access Control · Messaging · Realtime · Media · Cryptography · Audit — entidades, portas de leitura, adaptadores e controllers por módulo (`/api/users`, `/api/organizations`, `/api/conversations`, … + `/swagger`).
+
+
 ## Pré-requisitos
 
 - .NET SDK 10

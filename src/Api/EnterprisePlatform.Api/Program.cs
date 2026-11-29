@@ -1,4 +1,12 @@
 using EnterprisePlatform.Application.Abstractions;
+using EnterprisePlatform.Application.Abstractions.AccessControl;
+using EnterprisePlatform.Application.Abstractions.Audit;
+using EnterprisePlatform.Application.Abstractions.Cryptography;
+using EnterprisePlatform.Application.Abstractions.Identity;
+using EnterprisePlatform.Application.Abstractions.Media;
+using EnterprisePlatform.Application.Abstractions.Messaging;
+using EnterprisePlatform.Application.Abstractions.Organization;
+using EnterprisePlatform.Application.Abstractions.Realtime;
 using EnterprisePlatform.Application.DependencyInjection;
 using EnterprisePlatform.Infrastructure.DependencyInjection;
 using EnterprisePlatform.Infrastructure.Persistence;
@@ -34,7 +42,18 @@ if (!string.IsNullOrWhiteSpace(connectionString))
 }
 else if (builder.Environment.IsDevelopment())
 {
+    builder.Services.AddSingleton<IUserReadStore, NullUserReadStore>();
     builder.Services.AddSingleton<IOrganizationReadStore, NullOrganizationReadStore>();
+    builder.Services.AddSingleton<IDepartmentReadStore, NullDepartmentReadStore>();
+    builder.Services.AddSingleton<ITeamReadStore, NullTeamReadStore>();
+    builder.Services.AddSingleton<IRoleReadStore, NullRoleReadStore>();
+    builder.Services.AddSingleton<IAccessPolicyReadStore, NullAccessPolicyReadStore>();
+    builder.Services.AddSingleton<IConversationReadStore, NullConversationReadStore>();
+    builder.Services.AddSingleton<IMessageReadStore, NullMessageReadStore>();
+    builder.Services.AddSingleton<IPresenceReadStore, NullPresenceReadStore>();
+    builder.Services.AddSingleton<IMediaAssetReadStore, NullMediaAssetReadStore>();
+    builder.Services.AddSingleton<IKeyMaterialReadStore, NullKeyMaterialReadStore>();
+    builder.Services.AddSingleton<IAuditEventReadStore, NullAuditEventReadStore>();
 }
 else
 {
