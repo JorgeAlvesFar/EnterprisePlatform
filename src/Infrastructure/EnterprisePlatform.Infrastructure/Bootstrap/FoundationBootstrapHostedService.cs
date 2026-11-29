@@ -1,6 +1,4 @@
 using EnterprisePlatform.Application.Abstractions.Repositories;
-using EnterprisePlatform.Domain.Entities;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -30,12 +28,11 @@ public sealed class FoundationBootstrapHostedService : IHostedService
     {
         using var scope = _scopeFactory.CreateScope();
         var users = scope.ServiceProvider.GetRequiredService<IUserRepository>();
-        var hasher = scope.ServiceProvider.GetRequiredService<IPasswordHasher<User>>();
 
         try
         {
             users.EnsureFoundationSchema();
-            var hash = hasher.HashPassword(new User { Email = SeedEmail }, SeedPassword);
+            var hash = BCrypt.Net.BCrypt.HashPassword(SeedPassword);
             users.EnsureSeedUser(SeedEmail, SeedDisplayName, SeedJobTitle, hash);
         }
         catch (Exception ex)

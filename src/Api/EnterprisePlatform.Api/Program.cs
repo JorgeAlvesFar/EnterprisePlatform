@@ -2,12 +2,10 @@ using EnterprisePlatform.Api.DependencyInjection;
 using EnterprisePlatform.Api.Middleware;
 using EnterprisePlatform.Api.Security;
 using EnterprisePlatform.Application.Abstractions.Services;
-using EnterprisePlatform.Domain.Entities;
 using EnterprisePlatform.Infrastructure.Bootstrap;
 using EnterprisePlatform.Infrastructure.Configuration;
 using EnterprisePlatform.Infrastructure.DependencyInjection;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.AspNetCore.Identity;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -31,7 +29,6 @@ else
         $"Defina '{EnvConnectionStringProvider.EnvironmentVariableName}' (Npgsql, Pooling=true).");
 }
 
-builder.Services.AddSingleton<IPasswordHasher<User>, PasswordHasher<User>>();
 builder.Services.AddSingleton<JwtAuthTokenIssuer>();
 builder.Services.AddSingleton<IAuthTokenIssuer>(sp => sp.GetRequiredService<JwtAuthTokenIssuer>());
 builder.Services.AddHostedService<FoundationBootstrapHostedService>();
