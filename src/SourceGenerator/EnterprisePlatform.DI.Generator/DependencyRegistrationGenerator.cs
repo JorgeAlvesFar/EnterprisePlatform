@@ -37,7 +37,7 @@ public sealed class DependencyRegistrationGenerator : IIncrementalGenerator
         }
     }
 
-    // Hub: Service / DataAccess / Validator — aqui DataAccess vira Repository.
+    // Convenções DI: *Service, *Repository, *Validator.
     private static readonly ConventionRule[] ConventionRules =
     [
         new("EnterprisePlatform.Application.Services", "Service"),

@@ -2,7 +2,7 @@
 
 Plataforma corporativa de comunicação — monorepo (.NET 10 + React/TypeScript).
 
-## Arquitetura (base Resolutis Hub)
+## Arquitetura
 
 ```text
 Controller (API)

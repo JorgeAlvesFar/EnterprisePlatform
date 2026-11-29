@@ -87,7 +87,7 @@ public class Configuration
 
 ### IRepositoryQuery (fachada fluente)
 
-DataAccess/repositórios declaram SQL e filtros; o ORM executa, materializa e pagina:
+Repositórios declaram SQL e filtros; o ORM executa, materializa e pagina:
 
 ```csharp
 return _query.Read<UserModel>(connection)

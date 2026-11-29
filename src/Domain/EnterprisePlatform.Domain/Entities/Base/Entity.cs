@@ -1,6 +1,6 @@
 namespace EnterprisePlatform.Domain.Entities.Base;
 
-/// <summary>Entidade base com auditoria e soft-delete (padrão Hub).</summary>
+/// <summary>Entidade base com auditoria e soft-delete.</summary>
 public abstract class Entity
 {
     public long? Id { get; set; }

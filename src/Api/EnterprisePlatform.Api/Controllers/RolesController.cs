@@ -29,7 +29,7 @@ public class RolesController : ControllerBase
         if (errors.Count > 0)
             return BadRequest(ApiResponse<object?>.Fail("Erros de validação.", errors));
 
-        // Leitura: sem BeginTransaction (padrão Hub).
+        // Leitura: sem BeginTransaction.
         _ = _unitOfWork;
         var item = _roleService.GetById(id);
         if (item is null)
