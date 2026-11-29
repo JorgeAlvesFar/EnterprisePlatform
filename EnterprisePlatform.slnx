@@ -1,0 +1,23 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Api/">
+    <Project Path="src/Api/EnterprisePlatform.Api/EnterprisePlatform.Api.csproj" />
+  </Folder>
+  <Folder Name="/src/Application/">
+    <Project Path="src/Application/EnterprisePlatform.Application/EnterprisePlatform.Application.csproj" />
+  </Folder>
+  <Folder Name="/src/Domain/">
+    <Project Path="src/Domain/EnterprisePlatform.Domain/EnterprisePlatform.Domain.csproj" />
+  </Folder>
+  <Folder Name="/src/Infrastructure/">
+    <Project Path="src/Infrastructure/EnterprisePlatform.Infrastructure/EnterprisePlatform.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/orm/" />
+  <Folder Name="/src/orm/NPGSQL.Repository.ADO/">
+    <Project Path="src/orm/NPGSQL.Repository.ADO/Repository.ADO.Abstractions/Repository.ADO.Abstractions.csproj" />
+    <Project Path="src/orm/NPGSQL.Repository.ADO/Repository.ADO/Repository.ADO.csproj" />
+  </Folder>
+  <Folder Name="/src/SourceGenerator/">
+    <Project Path="src/SourceGenerator/EnterprisePlatform.SourceGenerator/EnterprisePlatform.SourceGenerator.csproj" />
+  </Folder>
+</Solution>

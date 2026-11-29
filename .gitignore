@@ -1,0 +1,45 @@
+# Build
+bin/
+obj/
+out/
+dist/
+build/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+TestResults/
+*.nupkg
+*.snupkg
+
+# Node
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Env / secrets — never commit connection strings or credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+appsettings.*.local.json
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+*~
+
+# Coverage / caches
+coverage/
+.nyc_output/
+.cache/

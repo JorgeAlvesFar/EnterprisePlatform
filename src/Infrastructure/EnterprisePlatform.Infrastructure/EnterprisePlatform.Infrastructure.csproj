@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Application\EnterprisePlatform.Application\EnterprisePlatform.Application.csproj" />
+    <ProjectReference Include="..\..\Domain\EnterprisePlatform.Domain\EnterprisePlatform.Domain.csproj" />
+    <ProjectReference Include="..\..\orm\NPGSQL.Repository.ADO\Repository.ADO\Repository.ADO.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\SourceGenerator\EnterprisePlatform.SourceGenerator\EnterprisePlatform.SourceGenerator.csproj"
+                      OutputItemType="Analyzer"
+                      ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+</Project>
+
