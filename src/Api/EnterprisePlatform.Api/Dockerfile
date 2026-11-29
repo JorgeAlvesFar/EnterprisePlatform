@@ -1,11 +1,11 @@
 # EnterprisePlatform API — independent image (.NET 10, multi-stage).
-# Same layout idea as frontend/Dockerfile: lives next to the app project.
+# Lives next to the Api project (same idea as frontend/Dockerfile).
 #
-# Build context MUST be the monorepo root (ProjectReferences need Domain/…/orm):
-#   docker build -f src/Api/EnterprisePlatform.Api/Dockerfile -t enterpriseplatform-api .
+# Build context = src/ (so Domain/Application/Infrastructure/orm are reachable):
+#   docker build -f src/Api/EnterprisePlatform.Api/Dockerfile -t enterpriseplatform-api src
 #
-# Platforms (Railway/Render/etc.): set Root Directory / context to the repo root,
-# Dockerfile path to src/Api/EnterprisePlatform.Api/Dockerfile — not the Api folder alone.
+# Platforms: Root Directory / context = src
+#            Dockerfile path = Api/EnterprisePlatform.Api/Dockerfile
 #
 # Runtime only (never bake into the image):
 #   ENTERPRISEPLATFORM_CONNECTION_STRING  # Npgsql format, Pooling=true
@@ -13,21 +13,20 @@
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
-# Project graph first (restore layer cache)
-COPY EnterprisePlatform.slnx ./
-COPY src/Domain/EnterprisePlatform.Domain/EnterprisePlatform.Domain.csproj src/Domain/EnterprisePlatform.Domain/
-COPY src/Application/EnterprisePlatform.Application/EnterprisePlatform.Application.csproj src/Application/EnterprisePlatform.Application/
-COPY src/Infrastructure/EnterprisePlatform.Infrastructure/EnterprisePlatform.Infrastructure.csproj src/Infrastructure/EnterprisePlatform.Infrastructure/
-COPY src/SourceGenerator/EnterprisePlatform.SourceGenerator/EnterprisePlatform.SourceGenerator.csproj src/SourceGenerator/EnterprisePlatform.SourceGenerator/
-COPY src/Api/EnterprisePlatform.Api/EnterprisePlatform.Api.csproj src/Api/EnterprisePlatform.Api/
-COPY src/orm/NPGSQL.Repository.ADO/Repository.ADO/Repository.ADO.csproj src/orm/NPGSQL.Repository.ADO/Repository.ADO/
-COPY src/orm/NPGSQL.Repository.ADO/Repository.ADO.Abstractions/Repository.ADO.Abstractions.csproj src/orm/NPGSQL.Repository.ADO/Repository.ADO.Abstractions/
+# Project graph first (restore layer cache) — paths relative to context = src/
+COPY Domain/EnterprisePlatform.Domain/EnterprisePlatform.Domain.csproj Domain/EnterprisePlatform.Domain/
+COPY Application/EnterprisePlatform.Application/EnterprisePlatform.Application.csproj Application/EnterprisePlatform.Application/
+COPY Infrastructure/EnterprisePlatform.Infrastructure/EnterprisePlatform.Infrastructure.csproj Infrastructure/EnterprisePlatform.Infrastructure/
+COPY SourceGenerator/EnterprisePlatform.SourceGenerator/EnterprisePlatform.SourceGenerator.csproj SourceGenerator/EnterprisePlatform.SourceGenerator/
+COPY Api/EnterprisePlatform.Api/EnterprisePlatform.Api.csproj Api/EnterprisePlatform.Api/
+COPY orm/NPGSQL.Repository.ADO/Repository.ADO/Repository.ADO.csproj orm/NPGSQL.Repository.ADO/Repository.ADO/
+COPY orm/NPGSQL.Repository.ADO/Repository.ADO.Abstractions/Repository.ADO.Abstractions.csproj orm/NPGSQL.Repository.ADO/Repository.ADO.Abstractions/
 
-RUN dotnet restore src/Api/EnterprisePlatform.Api/EnterprisePlatform.Api.csproj
+RUN dotnet restore Api/EnterprisePlatform.Api/EnterprisePlatform.Api.csproj
 
-COPY src/ ./src/
+COPY . .
 
-RUN dotnet publish src/Api/EnterprisePlatform.Api/EnterprisePlatform.Api.csproj \
+RUN dotnet publish Api/EnterprisePlatform.Api/EnterprisePlatform.Api.csproj \
     -c Release \
     -o /app/publish \
     --no-restore \

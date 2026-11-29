@@ -6,15 +6,15 @@ Plataforma corporativa de comunicação — monorepo (.NET 10 + React/TypeScript
 
 ```text
 EnterprisePlatform.slnx
-docker-compose.yml       # opcional (api + frontend)
-src/
+docker-compose.yml
+src/                            # context do build da API
   Domain/
   Application/
   Infrastructure/
   SourceGenerator/
   Api/EnterprisePlatform.Api/   # host + Dockerfile da API
   orm/
-frontend/                       # shell React/TS + Dockerfile
+frontend/                       # context + Dockerfile do frontend
 ```
 
 Regra de fronteira: **somente Infrastructure** referencia o ORM. Application depende de interfaces próprias.
@@ -55,22 +55,22 @@ O frontend é uma app Vite separada; a API ainda não serve o SPA. Imagens Docke
 
 ## Docker
 
-Dois Dockerfiles (cada um junto do respectivo app, como o frontend):
+Dois Dockerfiles (cada um junto do respectivo app):
 
-| Imagem | Dockerfile | Contexto de build |
+| Imagem | Dockerfile | Contexto |
 |---|---|---|
-| API (.NET 10) | `src/Api/EnterprisePlatform.Api/Dockerfile` | **raiz do monorepo** (ProjectReferences) |
+| API (.NET 10) | `src/Api/EnterprisePlatform.Api/Dockerfile` | `src/` |
 | Frontend (React/TS) | `frontend/Dockerfile` | `frontend/` |
 
-Na API o Dockerfile fica no projeto Api (mesmo padrão do frontend), mas o **context** precisa ser a raiz — Domain/Application/Infrastructure/orm não cabem só na pasta Api. Em Railway/Render: Root Directory = raiz do repo; path do Dockerfile = `src/Api/EnterprisePlatform.Api/Dockerfile`.
+O context da API é `src/` para o Dockerfile alcançar Domain/Application/Infrastructure/orm (ProjectReferences). Em Railway/Render: Root Directory = `src`; Dockerfile = `Api/EnterprisePlatform.Api/Dockerfile`.
 
 Segredos **não** entram na imagem — só em runtime.
 
 **Obrigatório na API (Production):** `ENTERPRISEPLATFORM_CONNECTION_STRING` (Npgsql, `Pooling=true`).
 
 ```bash
-# API — Dockerfile no Api, context = raiz
-docker build -f src/Api/EnterprisePlatform.Api/Dockerfile -t enterpriseplatform-api .
+# API — Dockerfile no Api, context = src/
+docker build -f src/Api/EnterprisePlatform.Api/Dockerfile -t enterpriseplatform-api src
 docker run --rm -p 8080:8080 \
   -e ENTERPRISEPLATFORM_CONNECTION_STRING \
   enterpriseplatform-api

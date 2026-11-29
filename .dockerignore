@@ -1,18 +1,14 @@
-# API image context = monorepo root. Keep src/ and EnterprisePlatform.slnx available.
-# Avoid blanket "*" — over-broad ignores yield an empty context (COPY not found / ~2B).
+# Default ignores for repo-root tooling.
+# API Docker build uses context ./src (see src/.dockerignore).
 
 .git
 .vs
 .idea
-
 **/bin/
 **/obj/
 **/out/
 **/TestResults/
-
-# Frontend is a separate image — exclude from API build context
 frontend/
-
 **/.env
 **/.env.*
 !**/.env.example
@@ -20,11 +16,7 @@ frontend/
 **/*.pem
 **/*.key
 **/appsettings.*.local.json
-
 **/*.user
 **/*.suo
 **/*.log
-**/*.md
-!src/orm/README.md
-
 docker-compose*.yml
