@@ -1,0 +1,18 @@
+# env via .env local — ENTERPRISEPLATFORM_CONNECTION_STRING required for API (Production).
+services:
+  api:
+    build:
+      context: ./src
+      dockerfile: Api/EnterprisePlatform.Api/Dockerfile
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:8080"
