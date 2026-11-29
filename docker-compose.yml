@@ -6,8 +6,9 @@
 services:
   api:
     build:
+      # Context = monorepo root (not the Api folder). Dockerfile sits next to the Api project.
       context: .
-      dockerfile: Dockerfile
+      dockerfile: src/Api/EnterprisePlatform.Api/Dockerfile
     ports:
       - "8080:8080"
     env_file:

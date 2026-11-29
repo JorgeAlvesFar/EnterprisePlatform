@@ -1,11 +1,11 @@
 # EnterprisePlatform API — independent image (.NET 10, multi-stage).
+# Same layout idea as frontend/Dockerfile: lives next to the app project.
 #
-# Self-consistent: Dockerfile lives at the monorepo root so the default
-# build context (same directory as this file) contains EnterprisePlatform.slnx
-# and src/. Platforms that set context = Dockerfile directory will work.
+# Build context MUST be the monorepo root (ProjectReferences need Domain/…/orm):
+#   docker build -f src/Api/EnterprisePlatform.Api/Dockerfile -t enterpriseplatform-api .
 #
-#   docker build -t enterpriseplatform-api .
-#   docker run --rm -p 8080:8080 -e ENTERPRISEPLATFORM_CONNECTION_STRING enterpriseplatform-api
+# Platforms (Railway/Render/etc.): set Root Directory / context to the repo root,
+# Dockerfile path to src/Api/EnterprisePlatform.Api/Dockerfile — not the Api folder alone.
 #
 # Runtime only (never bake into the image):
 #   ENTERPRISEPLATFORM_CONNECTION_STRING  # Npgsql format, Pooling=true

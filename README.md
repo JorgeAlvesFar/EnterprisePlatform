@@ -6,16 +6,15 @@ Plataforma corporativa de comunicação — monorepo (.NET 10 + React/TypeScript
 
 ```text
 EnterprisePlatform.slnx
-Dockerfile               # API image (contexto = raiz)
 docker-compose.yml       # opcional (api + frontend)
 src/
-  Domain/                # Entidades (sem ORM)
-  Application/           # Portas, regras e modelos
-  Infrastructure/        # Adaptadores + ProjectReference ao ORM
-  SourceGenerator/       # DI gerada (placeholder)
-  Api/                   # Host ASP.NET Core
-  orm/                   # NPGSQL.Repository.ADO (projeto separado; pacote futuro)
-frontend/                # Shell React + TypeScript (Vite + Dockerfile)
+  Domain/
+  Application/
+  Infrastructure/
+  SourceGenerator/
+  Api/EnterprisePlatform.Api/   # host + Dockerfile da API
+  orm/
+frontend/                       # shell React/TS + Dockerfile
 ```
 
 Regra de fronteira: **somente Infrastructure** referencia o ORM. Application depende de interfaces próprias.
@@ -56,32 +55,31 @@ O frontend é uma app Vite separada; a API ainda não serve o SPA. Imagens Docke
 
 ## Docker
 
-Dois Dockerfiles, duas imagens:
+Dois Dockerfiles (cada um junto do respectivo app, como o frontend):
 
-| Imagem | Dockerfile | Contexto (self-consistent) |
+| Imagem | Dockerfile | Contexto de build |
 |---|---|---|
-| API (.NET 10) | `Dockerfile` (raiz) | raiz do monorepo |
+| API (.NET 10) | `src/Api/EnterprisePlatform.Api/Dockerfile` | **raiz do monorepo** (ProjectReferences) |
 | Frontend (React/TS) | `frontend/Dockerfile` | `frontend/` |
 
-A API fica na **raiz** para que plataformas que usam “context = pasta do Dockerfile” (Railway/Render etc.) enviem `src/` + `EnterprisePlatform.slnx` — não a pasta Api sozinha.
+Na API o Dockerfile fica no projeto Api (mesmo padrão do frontend), mas o **context** precisa ser a raiz — Domain/Application/Infrastructure/orm não cabem só na pasta Api. Em Railway/Render: Root Directory = raiz do repo; path do Dockerfile = `src/Api/EnterprisePlatform.Api/Dockerfile`.
 
 Segredos **não** entram na imagem — só em runtime.
 
 **Obrigatório na API (Production):** `ENTERPRISEPLATFORM_CONNECTION_STRING` (Npgsql, `Pooling=true`).
 
 ```bash
-# API (porta 8080 no container) — contexto = raiz (= pasta do Dockerfile)
-docker build -t enterpriseplatform-api .
+# API — Dockerfile no Api, context = raiz
+docker build -f src/Api/EnterprisePlatform.Api/Dockerfile -t enterpriseplatform-api .
 docker run --rm -p 8080:8080 \
   -e ENTERPRISEPLATFORM_CONNECTION_STRING \
   enterpriseplatform-api
 
-# Frontend (imagem aparte; nginx 8080 → host 3000)
+# Frontend — Dockerfile e context em frontend/
 docker build -t enterpriseplatform-frontend ./frontend
 docker run --rm -p 3000:8080 enterpriseplatform-frontend
 
-# Compose opcional (lê .env local; copie de .env.example — sem commit de segredos)
-cp .env.example .env   # edite só na máquina local
+cp .env.example .env   # só na máquina local
 docker compose up --build
 ```
 
