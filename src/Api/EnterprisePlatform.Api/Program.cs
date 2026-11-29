@@ -6,7 +6,8 @@ using EnterprisePlatform.Infrastructure.Persistence;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
-builder.Services.AddOpenApi();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
 builder.Services.AddApplication();
 
 // Origins: env ENTERPRISEPLATFORM_CORS_ORIGINS (comma-separated) or Cors:AllowedOrigins.
@@ -44,7 +45,8 @@ else
 
 var app = builder.Build();
 
-app.MapOpenApi();
+app.UseSwagger();
+app.UseSwaggerUI();
 
 app.UseHttpsRedirection();
 app.UseCors();
